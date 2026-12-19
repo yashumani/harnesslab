@@ -8,7 +8,7 @@ This file records settings that require repository-administrator access in the G
 - Description: `AI-assisted agent harness builder and adaptive swarm runtime for designing, validating, running, and evolving durable agent systems.`
 - Enable Issues and Projects.
 - Disable Wiki and Discussions initially.
-- Do not select an open-source license until the licensing model is decided.
+- The repository includes an [Apache License 2.0](../../LICENSE). Keep the README and release notes consistent with it.
 
 ## Pull requests
 

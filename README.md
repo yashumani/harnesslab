@@ -4,6 +4,8 @@ HarnessLab is an AI-assisted agent harness builder and adaptive temporary-agent 
 
 > **Agents are disposable. Harnesses are durable. Knowledge is retained as structured artifacts.**
 
+**Public preview.** Try the browser-based harness planner and built-in Architecture Critic without an account, API key, or gateway. Suggested agents and integrations are plans, not running workers. Use synthetic or non-sensitive requirements.
+
 ## Live application
 
 ```text
@@ -124,7 +126,7 @@ POST /v1/analyze
 POST /v1/critique
 ```
 
-The current release does not execute MCP tools, A2A peers, arbitrary code, files, databases, external writes, deployments, purchases, or production changes. Browser project data is local to the current browser profile and is not encrypted cloud storage or cross-device synchronization.
+The public preview does not execute MCP tools, A2A peers, arbitrary code, files, databases, external writes, deployments, purchases, or production changes. Browser project data is local to the current browser profile and is not encrypted cloud storage or cross-device synchronization.
 
 ## Requirements
 
@@ -134,22 +136,22 @@ The current release does not execute MCP tools, A2A peers, arbitrary code, files
 - Ollama only when explicitly selecting an installed local model;
 - an OpenRouter account-created API key only when explicitly selecting the free-only OpenRouter provider.
 
-No package installation is required for the current application.
+No package installation is required. The browser loads pinned React, ReactDOM, and HTM from unpkg on page load. The browser-local critic does not send the requirement to a model or gateway.
 
-## Run locally
+## Quickstart from a clean checkout
 
 ```bash
+git clone https://github.com/yashumani/harnesslab.git
+cd harnesslab
 npm run check
-npm run serve
+npm run serve -- --bind 127.0.0.1
 ```
 
-Open:
+1. Open <http://127.0.0.1:4173> and keep the runtime in **Browser** mode.
+2. Enter a synthetic requirement, such as “Review a weekly sales report for missing totals and flag discrepancies for human review,” and select **Generate harness blueprint**.
+3. Open **Architecture Critic** and select **Execute one bounded critic**. Check that the review is retained with the result.
 
-```text
-http://127.0.0.1:4173
-```
-
-Browser mode can generate a harness plan and execute the deterministic critic without a gateway.
+No gateway, model download, or provider credentials are needed for this walkthrough.
 
 ## Run the gateway
 
@@ -302,4 +304,6 @@ Do not enter credentials, API keys, production data, or secrets. Exported backup
 7. Require human approval for destructive, irreversible, financial, security-sensitive, or production-impacting operations.
 8. Deploy a complete user-visible slice before replacing its internal seams.
 
-No open-source license has been selected. Do not assume permission to copy, modify, or redistribute this repository's contents.
+## License
+
+HarnessLab is licensed under the [Apache License 2.0](LICENSE).
