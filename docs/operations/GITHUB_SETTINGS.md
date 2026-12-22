@@ -5,7 +5,9 @@ This file records settings that require repository-administrator access in the G
 ## Repository profile
 
 - Decide whether the repository remains public or becomes private before proprietary implementation expands.
-- Description: `AI-assisted agent harness builder and adaptive swarm runtime for designing, validating, running, and evolving durable agent systems.`
+- Description: `Browser-based workbench that turns a requirement into a structured agent harness blueprint. Public preview.`
+- Website: `https://yashumani.github.io/harnesslab/`
+- Topics: `ai-agents`, `agent-architecture`, `llm`, `mcp`, `react`
 - Enable Issues and Projects.
 - Disable Wiki and Discussions initially.
 - The repository includes an [Apache License 2.0](../../LICENSE). Keep the README and release notes consistent with it.

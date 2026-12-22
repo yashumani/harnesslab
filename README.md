@@ -1,6 +1,8 @@
 # HarnessLab
 
-HarnessLab is an AI-assisted agent harness builder and adaptive temporary-agent runtime for designing, validating, running, and evolving durable agent systems.
+HarnessLab is a browser-based workbench for turning a requirement into a structured agent harness blueprint: the architecture, permissions, approval gates, artifacts and evaluation an agent system needs before it runs.
+
+**[Try the live demo →](https://yashumani.github.io/harnesslab/)** No account, API key, or install needed.
 
 > **Agents are disposable. Harnesses are durable. Knowledge is retained as structured artifacts.**
 
@@ -8,9 +10,7 @@ HarnessLab is an AI-assisted agent harness builder and adaptive temporary-agent 
 
 ## Live application
 
-```text
-https://yashumani.github.io/harnesslab/
-```
+<https://yashumani.github.io/harnesslab/>
 
 The deployed application follows a deploy-first path:
 
@@ -306,4 +306,4 @@ Do not enter credentials, API keys, production data, or secrets. Exported backup
 
 ## License
 
-HarnessLab is licensed under the [Apache License 2.0](LICENSE).
+HarnessLab is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
