@@ -37,3 +37,6 @@ tmp/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated CopilotKit route
+/apps/web/copilot/

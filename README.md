@@ -24,7 +24,7 @@ Requirement
   → immutable saved version
 ```
 
-The browser application uses pinned React, ReactDOM, and HTM directly. There is no bundler, JSX compiler, generated browser bundle, package installation, or browser provider credential.
+The root planner uses pinned React, ReactDOM and HTM directly. The optional CopilotKit preview has a separate build. Neither route requires a provider key.
 
 ## Current public experience
 
@@ -136,7 +136,7 @@ The public preview does not execute MCP tools, A2A peers, arbitrary code, files,
 - Ollama only when explicitly selecting an installed local model;
 - an OpenRouter account-created API key only when explicitly selecting the free-only OpenRouter provider.
 
-No package installation is required. The browser loads pinned React, ReactDOM, and HTM from unpkg on page load. The browser-local critic does not send the requirement to a model or gateway.
+The no-build planner needs no package installation and loads pinned React, ReactDOM and HTM from unpkg. The staged Pages build serves those scripts locally. The browser-local critic does not send the requirement to a model or gateway.
 
 ## Quickstart from a clean checkout
 
@@ -152,6 +152,10 @@ npm run serve -- --bind 127.0.0.1
 3. Open **Architecture Critic** and select **Execute one bounded critic**. Check that the review is retained with the result.
 
 No gateway, model download, or provider credentials are needed for this walkthrough.
+
+## Optional CopilotKit preview
+
+The [CopilotKit walkthrough](docs/architecture/COPILOTKIT_INTEGRATION.md) covers the separate build, browser-only conversation and optional local runtime. Choose **Start in this browser** for offline planning after the page loads. The preview validates proposed architecture and permissions. It runs no model, specialist or external tool. The original builder and bounded Architecture Critic remain available independently.
 
 ## Run the gateway
 

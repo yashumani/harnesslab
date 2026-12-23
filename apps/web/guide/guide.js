@@ -61,6 +61,7 @@ function makeNavigation() {
     railButton.type = 'button';
     railButton.className = 'rail-button';
     railButton.dataset.slideTarget = String(number);
+    railButton.title = title;
     railButton.setAttribute('aria-label', `Go to slide ${number}: ${title}`);
     railButton.innerHTML = `<span>${twoDigits(number)}</span><span>${title}</span>`;
     railButton.addEventListener('click', () => goTo(index, { focusDeck: true }));
@@ -100,6 +101,14 @@ function updateNavigationState() {
     const active = Number(button.dataset.slideTarget) === number;
     button.setAttribute('aria-current', String(active));
   });
+
+  // Keep the selected chapter in the desktop list without moving the page.
+  if (rail.scrollHeight > rail.clientHeight) {
+    const chapter = rail.querySelector('[aria-current="true"]').getBoundingClientRect();
+    const list = rail.getBoundingClientRect();
+    if (chapter.top < list.top) rail.scrollTop += chapter.top - list.top;
+    else if (chapter.bottom > list.bottom) rail.scrollTop += chapter.bottom - list.bottom;
+  }
 
   previousButton.disabled = currentIndex === 0;
   nextButton.disabled = currentIndex === slides.length - 1;

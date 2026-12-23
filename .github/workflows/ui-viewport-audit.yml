@@ -4,9 +4,12 @@ on:
   pull_request:
     paths:
       - 'apps/web/**'
+      - 'apps/copilotkit-web/**'
+      - 'vite.copilotkit.config.mjs'
       - 'tests/**'
       - 'scripts/**'
       - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/ui-viewport-audit.yml'
   workflow_dispatch:
 
@@ -35,6 +38,12 @@ jobs:
       - name: Validate application contracts
         run: npm run check
 
+      - name: Stage planner with pinned local browser scripts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:copilot
+          npm run stage:pages
+
       - name: Render and audit desktop, tablet, and phone
         id: viewport-audit
         shell: bash
@@ -49,7 +58,7 @@ jobs:
             exit 1
           fi
 
-          python3 -m http.server 4173 --directory apps/web > /tmp/harnesslab-ui-http.log 2>&1 &
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/pages > /tmp/harnesslab-ui-http.log 2>&1 &
           server_pid=$!
           "$browser" \
             --headless=new \

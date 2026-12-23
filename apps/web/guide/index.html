@@ -28,10 +28,10 @@
         <strong id="currentSlideTitle">What HarnessLab is</strong>
       </div>
       <div class="guide-actions" aria-label="Presentation actions">
-        <button type="button" id="overviewButton" aria-expanded="false" aria-controls="overviewPanel"><span aria-hidden="true">◇</span><b>Overview</b></button>
-        <button type="button" id="printButton"><span aria-hidden="true">⌁</span><b>Print</b></button>
-        <button type="button" id="fullscreenButton" aria-pressed="false" title="Enter fullscreen (F)"><span aria-hidden="true">⛶</span><b>Fullscreen</b></button>
-        <a href="../"><span aria-hidden="true">←</span><b>Builder</b></a>
+        <button type="button" id="overviewButton" aria-label="Overview" aria-expanded="false" aria-controls="overviewPanel"><span aria-hidden="true">◇</span><b>Overview</b></button>
+        <button type="button" id="printButton" aria-label="Print"><span aria-hidden="true">⌁</span><b>Print</b></button>
+        <button type="button" id="fullscreenButton" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen (F)"><span aria-hidden="true">⛶</span><b>Fullscreen</b></button>
+        <a href="../" aria-label="Builder"><span aria-hidden="true">←</span><b>Builder</b></a>
       </div>
     </header>
 
@@ -242,7 +242,7 @@
           <header class="slide-heading"><span class="chapter">Reliability</span><h2 id="slide-14-title">A harness is trustworthy only when it can be evaluated</h2><p>Measure requirement quality, architecture fit, safety, execution efficiency, evidence quality, and regressions—not only whether an answer looks fluent.</p></header>
           <div class="evaluation-layout">
             <div class="evaluation-score"><div class="score-ring"><strong>89</strong><span>/100</span></div><h3>Strong draft harness</h3><p>Ready for implementation planning after two targeted requirement questions.</p></div>
-            <div class="metric-bars"><article><span>Requirement completeness</span><div><i style="width:82%"></i></div><b>82</b></article><article><span>Architecture fit</span><div><i style="width:91%"></i></div><b>91</b></article><article><span>Safety boundary coverage</span><div><i style="width:96%"></i></div><b>96</b></article><article><span>Execution efficiency</span><div><i style="width:84%"></i></div><b>84</b></article><article><span>Traceability</span><div><i style="width:98%"></i></div><b>98</b></article></div>
+            <div class="metric-bars"><article><span>Requirement completeness</span><div><i class="score-82"></i></div><b>82</b></article><article><span>Architecture fit</span><div><i class="score-91"></i></div><b>91</b></article><article><span>Safety boundary coverage</span><div><i class="score-96"></i></div><b>96</b></article><article><span>Execution efficiency</span><div><i class="score-84"></i></div><b>84</b></article><article><span>Traceability</span><div><i class="score-98"></i></div><b>98</b></article></div>
           </div>
           <div class="evidence-chain"><article><span>Requirement evidence</span><p>What the user explicitly said</p></article><b>→</b><article><span>Decision evidence</span><p>Why this topology and these protocols</p></article><b>→</b><article><span>Execution evidence</span><p>What ran, failed, timed out, or was denied</p></article><b>→</b><article><span>Evaluation evidence</span><p>Which criteria passed and what remains uncertain</p></article></div>
           <div class="principle-banner"><span>✦</span><strong>Version every result:</strong> compare architectures and evaluations over time instead of losing decisions in chat history.</div>
@@ -305,9 +305,9 @@
     </div>
 
     <footer class="guide-controls" aria-label="Slide navigation">
-      <button type="button" id="previousButton" class="nav-control"><span aria-hidden="true">←</span><b>Previous</b></button>
+      <button type="button" id="previousButton" aria-label="Previous chapter" class="nav-control"><span aria-hidden="true">←</span><b>Previous</b></button>
       <div class="progress-group"><span id="slideCounter">01 / 18</span><div class="progress-track" aria-hidden="true"><i id="progressBar"></i></div><span id="progressLabel">6% complete</span></div>
-      <button type="button" id="nextButton" class="nav-control"><b>Next</b><span aria-hidden="true">→</span></button>
+      <button type="button" id="nextButton" aria-label="Next chapter" class="nav-control"><b>Next</b><span aria-hidden="true">→</span></button>
     </footer>
   </div>
 

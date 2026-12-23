@@ -35,7 +35,7 @@ The HTML pins exact versions of:
 - ReactDOM `18.3.1`;
 - HTM `3.1.1`.
 
-The scripts are loaded from `unpkg.com`. The content-security policy restricts scripts to the application origin and that CDN. HarnessLab renders an explicit error if the pinned runtime cannot load.
+The no-build checkout loads the pinned scripts from `unpkg.com`. For browser checks and Pages, `npm run stage:pages` copies those exact scripts and licenses from the locked dependencies and restricts the staged page to same-origin scripts. HarnessLab renders an explicit error if the pinned runtime cannot load.
 
 ## Preserved capabilities
 
@@ -54,7 +54,7 @@ The visual layer does not execute temporary agents, tools, MCP servers, A2A peer
 
 ## Deployment
 
-The existing GitHub Pages workflow uploads `apps/web` directly. Relevant changes under `apps/web` trigger deployment after merge to `main`.
+The Pages workflow stages `apps/web` and the optional CopilotKit route in `dist/pages` and uploads only that static directory. Relevant changes under `apps/web` trigger deployment after merge to `main`.
 
 Expected route:
 
@@ -64,4 +64,4 @@ https://yashumani.github.io/harnesslab/
 
 ## Future migration
 
-A compiled frontend may later be justified by offline vendoring, code splitting, a larger component system, or stricter supply-chain requirements. Any migration must preserve the engine, analysis-client, workspace, result, permission, and trace contracts rather than moving control decisions into presentation components.
+A compiled frontend may later be justified by code splitting, a larger component system, or stricter supply-chain requirements. Any migration must preserve the engine, analysis-client, workspace, result, permission, and trace contracts rather than moving control decisions into presentation components.

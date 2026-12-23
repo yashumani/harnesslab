@@ -20,7 +20,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
 .learn-launcher {
   position: fixed;
-  top: 88px;
+  top: 152px;
   right: 22px;
   z-index: 77;
   display: grid;
@@ -88,7 +88,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .learn-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid rgba(88,143,221,.16); color:var(--learn-muted); font-size:.55rem; }
 kbd { padding:3px 6px; border:1px solid rgba(88,143,221,.26); border-radius:6px; color:#dce8f7; background:rgba(9,20,38,.88); font-family:inherit; }.learn-footer a{color:var(--learn-cyan);font-weight:750}
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .learn-launcher { top:76px; right:14px; min-width:210px; }
 }
 @media (max-width: 620px) {
