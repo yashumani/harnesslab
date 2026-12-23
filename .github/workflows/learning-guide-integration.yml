@@ -85,7 +85,7 @@ jobs:
           grep -q '@media (max-width: 760px)' /tmp/guide.css
           grep -q '@media print' /tmp/guide.css
 
-      - name: Audit exact desktop and phone guide viewports
+      - name: Audit desktop, tablet and phone guide viewports in both motion modes
         shell: bash
         env:
           CHROME_DEBUG_PORT: '9226'
@@ -117,20 +117,18 @@ jobs:
             sleep 0.25
           done
 
-          node scripts/capture-learning-guide-viewport.mjs \
-            desktop 1440 900 \
-            'http://127.0.0.1:4175/guide/#slide-1' \
-            learning-guide-evidence
-
-          node scripts/capture-learning-guide-viewport.mjs \
-            phone 390 844 \
-            'http://127.0.0.1:4175/guide/#slide-15' \
-            learning-guide-evidence
-
-          test -s learning-guide-evidence/desktop.png
-          test -s learning-guide-evidence/desktop.json
-          test -s learning-guide-evidence/phone.png
-          test -s learning-guide-evidence/phone.json
+          for motion in 0 1; do
+            export GUIDE_REDUCED_MOTION="$motion"
+            evidence=learning-guide-evidence
+            if [[ "$motion" = 1 ]]; then evidence="$evidence/reduced"; fi
+            node scripts/capture-learning-guide-viewport.mjs desktop 1440 900 'http://127.0.0.1:4175/guide/#slide-1' "$evidence"
+            node scripts/capture-learning-guide-viewport.mjs tablet 1024 900 'http://127.0.0.1:4175/guide/#slide-7' "$evidence"
+            node scripts/capture-learning-guide-viewport.mjs phone 390 844 'http://127.0.0.1:4175/guide/#slide-15' "$evidence"
+            for device in desktop tablet phone; do
+              test -s "$evidence/$device.png"
+              test -s "$evidence/$device.json"
+            done
+          done
 
       - name: Upload responsive guide evidence
         uses: actions/upload-artifact@v4
@@ -150,7 +148,7 @@ jobs:
             echo '- End-user and developer learning paths: validated'
             echo '- Keyboard, touch, overview, fullscreen, and print: validated'
             echo '- Modal focus and inert-background lifecycle: validated'
-            echo '- Exact 1440×900 and 390×844 viewport audits: passed'
+            echo '- 1440×900, 1024×900 and 390×844 in standard and reduced motion passed'
             echo '- Document offset, horizontal overflow, clipped controls, and console errors: zero'
             echo '- Provider credentials and runtime network calls: absent'
           } >> "$GITHUB_STEP_SUMMARY"

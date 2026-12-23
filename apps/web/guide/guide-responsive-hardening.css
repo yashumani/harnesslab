@@ -132,3 +132,50 @@ body,
     grid-template-columns: 42px minmax(0, 1fr) 42px;
   }
 }
+
+/* Make the dialog focusable immediately while its opacity animates. */
+.overview-panel[data-open="true"] { transition-property: opacity; }
+
+@media screen and (max-width: 1024px) {
+  /* Sticky navigation follows the viewport as long chapters scroll. */
+  body { overflow-y: visible; }
+
+  /* Leave space for the header and up to two rows of chapter buttons
+     when the browser follows a native #slide-N link. */
+  .slide { scroll-margin-top: 200px; }
+}
+
+/* Keep the selected chapter and the navigation buttons in view on tablets.
+   Full chapter titles remain available in the overview and accessible names. */
+@media screen and (min-width: 431px) and (max-width: 1024px) {
+  .rail-list {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0;
+  }
+
+  .rail-button {
+    grid-template-columns: 1fr;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    text-align: center;
+    border-color: var(--line);
+  }
+
+  .rail-button:focus-visible { outline-offset: -3px; }
+  .rail-button > span:first-child { color: var(--muted); font-size: .78rem; }
+  .rail-button > span:last-child { display: none; }
+  .rail-button[aria-current="true"] > span:first-child { color: var(--cyan); }
+}
+
+@media screen and (min-width: 880px) and (max-width: 1024px) {
+  .rail-list { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+}
+
+.metric-bars .score-82 { width: 82%; }
+.metric-bars .score-91 { width: 91%; }
+.metric-bars .score-96 { width: 96%; }
+.metric-bars .score-84 { width: 84%; }
+.metric-bars .score-98 { width: 98%; }

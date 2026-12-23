@@ -244,6 +244,7 @@ function MissionHero({ latestResult, runtimeSettings, onRun }) {
         <p>Turn a raw use case into a bounded harness: architecture, temporary intelligence, permissions, protocol choices, artifacts, evidence, and failure-aware controls.</p>
         <div className="hero-actions">
           <button className="primary-cta" type="button" onClick=${onRun}><${Icon} name="wand" />Architect this use case<${Icon} name="arrow" /></button>
+          <harnesslab-copilotkit-launcher></harnesslab-copilotkit-launcher>
           <a className="ghost-cta" href="https://github.com/yashumani/harnesslab" target="_blank" rel="noreferrer"><${Icon} name="external" />Repository</a>
         </div>
       </div>

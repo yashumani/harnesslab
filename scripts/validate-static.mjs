@@ -219,7 +219,7 @@ const checks = [
   [viewportAudit.includes('audit_viewport tablet 1024 900'), 'tablet QA is required'],
   [viewportAudit.includes('audit_viewport phone 390 844'), 'phone QA is required'],
   [deploy.includes('actions/deploy-pages@'), 'deployment must use the official Pages action'],
-  [deploy.includes('path: apps/web'), 'deployment must publish only the web directory'],
+  [deploy.includes('npm run stage:pages') && deploy.includes('path: dist/pages'), 'deployment must publish only the web directory'],
   [verifyPages.includes('/critic-console.js'), 'live verification must check the critic console'],
   [verifyPages.includes('/temporary-worker-contract.js'), 'live verification must check the worker contract']
 ];

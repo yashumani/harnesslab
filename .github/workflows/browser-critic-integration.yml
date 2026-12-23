@@ -5,6 +5,8 @@ on:
     paths:
       - 'apps/web/**'
       - 'scripts/verify-live-browser-critic.mjs'
+      - 'scripts/stage-pages.mjs'
+      - 'package-lock.json'
       - 'tests/**'
       - '.github/workflows/browser-critic-integration.yml'
   push:
@@ -41,6 +43,11 @@ jobs:
           node --check apps/web/critic-console.js
           node --check scripts/verify-live-browser-critic.mjs
 
+      - name: Stage planner with pinned local browser scripts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run stage:pages
+
       - name: Execute the critic through the real browser UI
         shell: bash
         env:
@@ -49,7 +56,7 @@ jobs:
           set -euo pipefail
           mkdir -p browser-critic-evidence
 
-          python3 -m http.server 4174 --directory apps/web > /tmp/harnesslab-browser-critic-http.log 2>&1 &
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory dist/pages > /tmp/harnesslab-browser-critic-http.log 2>&1 &
           server_pid=$!
 
           browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"

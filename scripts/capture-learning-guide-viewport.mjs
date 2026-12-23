@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import process from 'node:process';
 
 const [, , name, widthValue, heightValue, url, outputDirectory = 'learning-guide-evidence'] = process.argv;
+const reducedMotion = process.env.GUIDE_REDUCED_MOTION === '1';
 const width = Number(widthValue);
 const height = Number(heightValue);
 const debugPort = Number(process.env.CHROME_DEBUG_PORT || 9226);
@@ -144,8 +145,11 @@ try {
     dontSetVisibleSize: false
   });
   await client.send('Emulation.setTouchEmulationEnabled', {
-    enabled: width <= 760,
-    maxTouchPoints: width <= 760 ? 5 : 1
+    enabled: width <= 1024,
+    maxTouchPoints: width <= 1024 ? 5 : 1
+  });
+  await client.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }]
   });
   await client.send('Emulation.setScrollbarsHidden', { hidden: true });
 
@@ -159,9 +163,9 @@ try {
       const poll = () => {
         const active = document.querySelector('.slide.is-active');
         if (document.readyState === 'complete' && active && document.querySelectorAll('.slide[data-slide]').length === 18) {
-          window.scrollTo(0, 0);
-          active.scrollTop = 0;
-          setTimeout(() => resolve({ slide: active.dataset.slide, title: active.dataset.title }), 150);
+          // Observe the actual deep link without moving the document on behalf of the guide.
+          Promise.all(active.getAnimations().map((animation) => animation.finished))
+            .then(() => requestAnimationFrame(() => resolve({ slide: active.dataset.slide, title: active.dataset.title })), reject);
           return;
         }
         if (Date.now() - started > 12000) {
@@ -208,6 +212,11 @@ try {
         activeRect: rect(active),
         topbarRect: rect(topbar),
         railRect: rect(rail),
+        chapterList: rect(document.querySelector('.rail-list')),
+        currentChapter: rect(document.querySelector('.rail-button[aria-current="true"]')),
+        reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        animationSeconds: parseFloat(getComputedStyle(active).animationDuration),
+        scrollBehavior: getComputedStyle(root).scrollBehavior,
         controlsRect: rect(controls),
         slideCount: document.querySelectorAll('.slide[data-slide]').length,
         clippedInteractive
@@ -224,19 +233,46 @@ try {
   });
   await writeFile(`${outputDirectory}/${name}.png`, Buffer.from(screenshot.data, 'base64'));
 
+  const overview = valueOf(await client.send('Runtime.evaluate', {
+    expression: `(async () => {
+      const trigger = document.getElementById('overviewButton');
+      const shell = document.querySelector('.guide-shell');
+      trigger.click();
+      await Promise.resolve();
+      const focused = document.activeElement.id === 'overviewClose' && shell.inert;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await Promise.resolve();
+      return { focused, restored: document.activeElement === trigger && !shell.inert };
+    })()`,
+    awaitPromise: true,
+    returnByValue: true
+  }), 'Overview focus');
+
   const expectedSlide = new URL(url).hash.match(/^#slide-(\d+)$/)?.[1] || '1';
   const errors = [];
+  if (!overview.focused || !overview.restored) errors.push('overview focus did not enter the dialog or return to the trigger');
   if (diagnostics.viewport.width !== width || diagnostics.viewport.height !== height) errors.push('viewport dimensions do not match the requested CSS viewport');
-  if (width <= 760 && diagnostics.touchPoints < 1) errors.push('phone viewport does not expose touch input');
+  if (width <= 1024 && diagnostics.touchPoints < 1) errors.push('touch viewport does not expose touch input');
   if (diagnostics.slideCount !== 18) errors.push('slide count is not 18');
   if (diagnostics.activeSlide !== expectedSlide) errors.push(`expected slide ${expectedSlide}, received ${diagnostics.activeSlide}`);
+  const { chapterList, currentChapter, controlsRect } = diagnostics;
+  if (!currentChapter || !chapterList || !currentChapter.width || !currentChapter.height ||
+      currentChapter.left < Math.max(0, chapterList.left) - 1 || currentChapter.right > Math.min(width, chapterList.right) + 1 ||
+      currentChapter.top < Math.max(0, chapterList.top) - 1 || currentChapter.bottom > Math.min(height, chapterList.bottom) + 1) {
+    errors.push('selected chapter is not fully visible');
+  }
+  if (!controlsRect || controlsRect.bottom > height + 1 || controlsRect.top < 0) errors.push('footer navigation is outside the viewport');
+  if (diagnostics.reducedMotion !== reducedMotion) errors.push('motion preference does not match emulation');
+  if (reducedMotion && (diagnostics.animationSeconds > 0.001 || diagnostics.scrollBehavior !== 'auto')) {
+    errors.push('slide animation or smooth scrolling is active with reduced motion');
+  }
   if (diagnostics.pageOverflowX) errors.push(`page horizontally overflows: ${diagnostics.scrollWidth}px for ${width}px viewport`);
   if (diagnostics.bodyScroll.x !== 0 || diagnostics.bodyScroll.y !== 0) errors.push(`initial document scroll is ${diagnostics.bodyScroll.x},${diagnostics.bodyScroll.y}`);
   if (!diagnostics.topbarRect || Math.abs(diagnostics.topbarRect.top) > 1) errors.push('top bar is not aligned to the top of the viewport');
   if (diagnostics.clippedInteractive.length) errors.push(`${diagnostics.clippedInteractive.length} interactive controls are horizontally clipped`);
   if (consoleMessages.some((entry) => entry.type === 'error' || entry.type === 'exception')) errors.push('browser console contains errors');
 
-  const evidence = { name, url, ready, diagnostics, consoleMessages, valid: errors.length === 0, errors };
+  const evidence = { name, url, ready, diagnostics, overview, consoleMessages, valid: errors.length === 0, errors };
   await writeFile(`${outputDirectory}/${name}.json`, `${JSON.stringify(evidence, null, 2)}\n`);
   console.log(JSON.stringify(evidence, null, 2));
   if (errors.length) process.exitCode = 2;

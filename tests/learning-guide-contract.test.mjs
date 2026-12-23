@@ -105,6 +105,12 @@ test('responsive evidence uses exact Chrome DevTools viewport emulation', () => 
   assert.match(captureViewport, /topbarRect/);
   assert.match(captureViewport, /consoleMessages/);
 
+  assert.match(integrationWorkflow, /tablet 1024 900 .*#slide-7/);
+  assert.match(integrationWorkflow, /GUIDE_REDUCED_MOTION/);
+  assert.match(captureViewport, /Emulation\.setEmulatedMedia/);
+  assert.match(captureViewport, /currentChapter/);
+  assert.doesNotMatch(captureViewport, /window\.scrollTo\(/);
+
   for (const workflow of [integrationWorkflow, liveWorkflow]) {
     assert.match(workflow, /capture-learning-guide-viewport\.mjs/);
     assert.match(workflow, /desktop 1440 900/);
